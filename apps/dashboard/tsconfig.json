@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "composite": true,
+    "module": "ESNext",
+    "types": ["node"],
+    "moduleResolution": "Node",
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@securetasks/data/*": [
+        "../../libs/data/src/*"
+      ]
+    },
+    "include": ["vite.config.ts"]
+  }
+}

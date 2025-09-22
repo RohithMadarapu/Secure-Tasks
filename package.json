@@ -1,0 +1,18 @@
+{
+  "name": "secure-tasks",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "npm -w apps/api i && npm -w apps/dashboard i",
+    "start:api": "npm -w apps/api run start:dev",
+    "start:dashboard": "npm -w apps/dashboard run start",
+    "test:api": "npm -w apps/api test",
+    "test:dashboard": "npm -w apps/dashboard test",
+    "build:api": "npm -w apps/api run build",
+    "build:dashboard": "npm -w apps/dashboard run build"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ]
+}

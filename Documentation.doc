@@ -1,0 +1,39 @@
+{\rtf1\ansi\deff0
+{\b Secure Task Management System – Technical Documentation}\line
+\line
+{\b Overview}\line
+This document explains the architecture and implementation details for the Secure Task Management System.\line
+\line
+{\b Monorepo Layout}\line
+apps/api – NestJS backend\line
+apps/dashboard – Angular frontend\line
+libs/data – Shared DTOs & enums\line
+libs/auth – RBAC services and decorators\line
+\line
+{\b Backend}\line
+- JWT authentication with Passport.\line
+- RBAC via roles (Owner, Admin, Viewer); inheritance OWNER > ADMIN > VIEWER.\line
+- Organization subtree scoping using orgPath prefix checks.\line
+- Endpoints: /tasks CRUD with guards; /audit-log for Owner/Admin.\line
+\line
+{\b Frontend}\line
+- Angular standalone app with login and a simple Kanban-style board.\line
+- JWT is stored in localStorage and sent via interceptor.\line
+\line
+{\b Data Model}\line
+Organizations(id, name, parentId, orgPath)\line
+Users(id, email, passwordHash, orgId, role, isActive)\line
+Tasks(id, orgId, ownerId, title, description, status, category, position)\line
+\line
+{\b Setup}\line
+1. npm i; npm run postinstall\line
+2. cp apps/api/.env.example apps/api/.env\line
+3. npm run start:api\line
+4. npm run start:dashboard\line
+\line
+{\b Testing}\line
+- Jest-based unit test for RBAC inheritance.\line
+\line
+{\b Future Considerations}\line
+- Refresh tokens, CSRF, advanced auditing, DnD ordering.\line
+}

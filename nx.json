@@ -1,0 +1,7 @@
+{
+  "npmScope": "securetasks",
+  "affected": {
+    "defaultBase": "main"
+  },
+  "targetDefaults": {}
+}

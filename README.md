@@ -34,6 +34,50 @@ npm run start:dashboard
 - `libs/data` – Shared DTOs & enums
 - `libs/auth` – RBAC decorators & guards
 
+## Data Model Explanation
+
+## Organization
+
+| Column      | Type                         | Details                              |
+| ----------- | ---------------------------- | ------------------------------------ |
+| id          | UUID (PK)                    | primary key                          |
+| name        | text                         | unique within parent                 |
+| parent\_id  | UUID (FK → organizations.id) | nullable, supports hierarchy         |
+| org\_path   | text                         | hierarchical path like `/root/child` |
+| created\_at | timestamp                    | auto                                 |
+| updated\_at | timestamp                    | auto                                 |
+
+
+## users
+
+| Column         | Type                         | Details                    |
+| -------------- | ---------------------------- | -------------------------- |
+| id             | UUID (PK)                    | primary key                |
+| email          | text                         | unique                     |
+| password\_hash | text                         | hashed password            |
+| org\_id        | UUID (FK → organizations.id) | belongs to an organization |
+| role           | enum (OWNER, ADMIN, VIEWER)  | RBAC roles                 |
+| is\_active     | boolean                      | default true               |
+| created\_at    | timestamp                    | auto                       |
+| updated\_at    | timestamp                    | auto                       |
+
+## tasks 
+
+| Column      | Type                         | Details                              |
+| ----------- | ---------------------------- | ------------------------------------ |
+| id          | UUID (PK)                    | primary key                          |
+| org\_id     | UUID (FK → organizations.id) | organization scope                   |
+| owner\_id   | UUID (FK → users.id)         | task creator/owner                   |
+| title       | text                         | task title                           |
+| description | text                         | optional                             |
+| status      | enum (TODO, DOING, DONE)     | workflow status                      |
+| position    | int                          | used for ordering inside board lanes |
+| created\_at | timestamp                    | auto                                 |
+| updated\_at | timestamp                    | auto                                 |
+
+ERD Diagram: https://drive.google.com/file/d/1NoVj4tmq8gQ4mefeOsWxcZY_SrcDbfXX/view?usp=sharing
+
+
 ## Endpoints
 - `POST /auth/login` – returns `{ accessToken }`
 - `GET /tasks` – list scoped tasks
